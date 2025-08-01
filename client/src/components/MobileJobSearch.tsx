@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Search, MapPin, Clock, Filter, X, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { validateForm, jobSearchSchema, sanitizeHTML } from "@/lib/security";
 
 export default function MobileJobSearch() {
   const [searchForm, setSearchForm] = useState({
@@ -55,7 +56,15 @@ export default function MobileJobSearch() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: Implement actual job search functionality
+    
+    // Client-side validation
+    const { isValid, errors } = validateForm(searchForm, jobSearchSchema);
+    if (!isValid) {
+      console.log('Form validation errors:', errors);
+      return;
+    }
+    
+    // TODO: Implement actual job search functionality with validated data
   };
 
   const FilterButton = ({ 

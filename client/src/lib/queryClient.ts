@@ -1,4 +1,5 @@
 import { QueryClient, QueryFunction } from "@tanstack/react-query";
+import { CSRFManager } from "./security";
 
 async function throwIfResNotOk(res: Response) {
   if (!res.ok) {
@@ -12,9 +13,21 @@ export async function apiRequest(
   url: string,
   data?: unknown | undefined,
 ): Promise<Response> {
+  const defaultHeaders: Record<string, string> = data ? { "Content-Type": "application/json" } : {};
+  
+  // Add CSRF protection for state-changing requests
+  if (['POST', 'PUT', 'DELETE', 'PATCH'].includes(method.toUpperCase())) {
+    try {
+      const secureHeaders = await CSRFManager.addToRequest(defaultHeaders);
+      Object.assign(defaultHeaders, secureHeaders);
+    } catch (error) {
+      console.warn('Failed to add CSRF token:', error);
+    }
+  }
+
   const res = await fetch(url, {
     method,
-    headers: data ? { "Content-Type": "application/json" } : {},
+    headers: defaultHeaders,
     body: data ? JSON.stringify(data) : undefined,
     credentials: "include",
   });

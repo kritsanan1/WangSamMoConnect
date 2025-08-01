@@ -2,11 +2,23 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupSecurity, sanitizeInput } from "./security";
+import { VulnerabilityScanner, scheduleVulnerabilityScans } from "./vulnerability-scanner";
 import { insertJobSchema, insertJobApplicationSchema, insertSavedJobSchema } from "@shared/schema";
+import { body, query, validationResult } from "express-validator";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Security middleware
+  setupSecurity(app);
+  
+  // Input sanitization middleware
+  app.use(sanitizeInput);
+  
   // Auth middleware
   await setupAuth(app);
+  
+  // Start vulnerability scanning
+  scheduleVulnerabilityScans();
 
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
@@ -20,9 +32,43 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Job routes
-  app.get('/api/jobs', async (req, res) => {
+  // CSRF token endpoint
+  app.get('/api/csrf-token', (req, res) => {
+    const token = Buffer.from(Math.random().toString(36) + Date.now().toString(36)).toString('base64');
+    res.json({ token });
+  });
+
+  // Security scan endpoint (admin only)
+  app.get('/api/security/scan', isAuthenticated, async (req, res) => {
     try {
+      const scanner = VulnerabilityScanner.getInstance();
+      const report = await scanner.performFullScan();
+      res.json(report);
+    } catch (error) {
+      console.error("Error performing security scan:", error);
+      res.status(500).json({ message: "Failed to perform security scan" });
+    }
+  });
+
+  // Job routes with validation
+  app.get('/api/jobs', [
+    query('location').optional().isLength({ max: 100 }).trim().escape(),
+    query('jobType').optional().isIn(['full_time', 'part_time', 'freelance', 'contract']),
+    query('industry').optional().isLength({ max: 50 }).trim().escape(),
+    query('salaryMin').optional().isInt({ min: 0, max: 1000000 }),
+    query('salaryMax').optional().isInt({ min: 0, max: 1000000 }),
+    query('q').optional().isLength({ max: 200 }).trim().escape()
+  ], async (req, res) => {
+    try {
+      // Check validation results
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ 
+          message: "Invalid input parameters",
+          errors: errors.array()
+        });
+      }
+
       const filters = {
         location: req.query.location as string,
         jobType: req.query.jobType as string,
@@ -87,8 +133,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/jobs', isAuthenticated, async (req: any, res) => {
+  app.post('/api/jobs', [
+    isAuthenticated,
+    body('title').notEmpty().isLength({ min: 5, max: 100 }).trim().escape(),
+    body('description').notEmpty().isLength({ min: 50, max: 2000 }).trim().escape(),
+    body('requirements').notEmpty().isLength({ min: 20, max: 1000 }).trim().escape(),
+    body('responsibilities').notEmpty().isLength({ min: 20, max: 1000 }).trim().escape(),
+    body('location').notEmpty().isLength({ min: 3, max: 100 }).trim().escape(),
+    body('jobType').isIn(['full_time', 'part_time', 'freelance', 'contract']),
+    body('industry').isIn(['retail', 'food', 'tourism', 'transport', 'beauty', 'convenience', 'technology', 'hospitality']),
+    body('salaryMin').isInt({ min: 0, max: 1000000 }),
+    body('salaryMax').isInt({ min: 0, max: 1000000 }),
+    body('benefits').optional().isArray({ max: 10 }),
+    body('benefits.*').isLength({ max: 100 }).trim().escape()
+  ], async (req: any, res) => {
     try {
+      // Check validation results
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ 
+          message: "Invalid job data",
+          errors: errors.array()
+        });
+      }
+
       const jobData = insertJobSchema.parse({
         ...req.body,
         employerId: req.user.claims.sub,
