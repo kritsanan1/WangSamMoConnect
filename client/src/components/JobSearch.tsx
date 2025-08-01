@@ -23,7 +23,6 @@ export default function JobSearch() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Job search submitted:", searchForm);
     // TODO: Implement job search with filters
   };
 

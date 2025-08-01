@@ -55,7 +55,7 @@ export default function MobileJobSearch() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Mobile job search:", searchForm);
+    // TODO: Implement actual job search functionality
   };
 
   const FilterButton = ({ 
