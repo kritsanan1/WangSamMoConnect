@@ -1,0 +1,76 @@
+**Prompt for Lovable.dev**
+
+**Context**: You are a world-class AI coding assistant on Lovable.dev, tasked with building a full-stack web application called "ที่นี่วังสามหมอ - Tour Der Wang." This is a job-matching platform for job seekers and employers in the Wang Sam Mo area and nearby provinces, focusing on service, retail, and tourism jobs. The app should be responsive, user-friendly, and follow a pastel orange theme (#FFE5CC, #FFCC99) with a clean, minimalist design. Use React with TypeScript for the frontend, Supabase for authentication, database, and file storage, and Tailwind CSS for styling. All text in the app must be in Thai, and the design should reflect local cultural elements (e.g., inspired by Phra Pathom Chedi).
+
+**Task**: Build a fully functional job-matching web application with the following features, implementing them step-by-step to ensure stability and avoid errors. Start with the core UI and functionality, then add complexity gradually. Do not modify existing components unless explicitly instructed. Maintain a Knowledge Base with a PRD to reduce errors and ensure consistency.
+
+**Guidelines**:
+- **Tech Stack**: Use React + TypeScript + Tailwind CSS for the frontend, Supabase for authentication (email/password and social logins via Line and Facebook), database, and file storage (for CVs and company logos). Ensure responsive design for mobile (iPhone 12 dimensions) and desktop using Tailwind’s standard breakpoints.
+- **Design**: Apply a pastel orange theme (#FFE5CC, #FFCC99) with white and light gray accents. Use Sarabun or Noto Sans Thai fonts for readability. Ensure a minimalist, mobile-first design with smooth transitions (use CSS transitions, avoid Framer Motion for simplicity). Include local imagery (e.g., icons inspired by Wang Sam Mo landmarks).
+- **Development Approach**: Break tasks into small, testable increments. Start with static UI pages, then add functionality. Use Chat Mode for debugging and clarifying requirements. Test each feature for responsiveness and functionality before proceeding. Document all components and dependencies in a Knowledge Base.
+- **Error Handling**: Avoid hallucinations by specifying exact requirements. If errors occur, use Lovable’s “Try to Fix” feature or Chat Mode to debug, and check Supabase logs for backend issues. Roll back to previous versions if fixes fail, and notify the AI of rollbacks.
+
+**Features and Implementation Steps**:
+
+1. **Landing Page**:
+   - Create a responsive landing page with a header (logo, navigation: Home, Jobs, About, Login/Signup), a hero section (slogan: “หางาน หาคน ที่นี่วังสามหมอ”), and a footer (contact info, links to local tourism sites).
+   - Include a search bar for jobs (filters: job title, location, job type: full-time/part-time/freelance, salary range).
+   - Style with pastel orange theme, Sarabun font, and Tailwind CSS. Ensure mobile-first responsiveness.
+   - Example Prompt: “Create a landing page for a job-matching app called ‘ที่นี่วังสามหมอ - Tour Der Wang’ using React + TypeScript + Tailwind CSS. Include a header with logo and navigation, a hero section with a pastel orange theme (#FFE5CC), and a job search bar with filters. Use Sarabun font and ensure responsiveness for iPhone 12 and desktop.”
+
+2. **User Registration and Profiles**:
+   - Build a signup/login system using Supabase authentication (email/password, Line, and Facebook logins) with OTP verification via email or SMS.
+   - Job Seeker Profile: Form to input personal info, skills, experience, CV upload (PDF, stored in Supabase), and optional portfolio images (JPG/PNG).
+   - Employer Profile: Form for company name, description, logo upload, and workplace images.
+   - Example Prompt: “Implement a signup/login system using Supabase with email, Line, and Facebook options, including OTP verification. Create a job seeker profile page with fields for personal info, skills, experience, CV upload (PDF), and portfolio images. Create an employer profile page with fields for company details and logo upload. Use Tailwind CSS with pastel orange theme.”
+
+3. **Job Search and Posting**:
+   - Job Search Page: Display job listings in a grid layout with filters (job title, location, job type, salary). Allow saving jobs and setting job alerts.
+   - Job Posting Page (for employers): Form to input job title, description, requirements, salary, and location.
+   - Example Prompt: “Create a job search page with a grid layout for job listings, including filters for job title, location, job type, and salary. Add a ‘Save Job’ button and job alert settings. Create a job posting page for employers with a form for job details. Use Supabase for data storage and Tailwind CSS for styling.”
+
+4. **Application Management**:
+   - Job Seeker: Submit applications with a cover letter and track application status (Pending, Accepted, Rejected).
+   - Employer: View applicants, filter by skills/experience, and send interview invitations or rejections.
+   - Example Prompt: “Build a job application system where job seekers can submit applications with a cover letter and track status. Allow employers to view and filter applicants and send interview/rejection messages. Store data in Supabase and style with Tailwind CSS.”
+
+5. **Chat System**:
+   - Implement an in-app chat system for job seekers and employers, supporting text, images, and file attachments (PDF/JPG). Include real-time notifications.
+   - Example Prompt: “Create an in-app chat system for job seekers and employers using Supabase for real-time messaging. Support text, images, and file attachments. Add notifications for new messages. Style with Tailwind CSS.”
+
+6. **Local Features**:
+   - Job Map: Integrate Google Maps API to show job locations in Wang Sam Mo and nearby areas.
+   - Event Calendar: Display local job fairs and events (e.g., BU Job Fair) with a calendar component (use shadcn/ui).
+   - Tourism Section: Add a page for local attractions (e.g., temples, markets) with images and descriptions.
+   - Example Prompt: “Integrate Google Maps API to display job locations on a map. Create an event calendar for job fairs using shadcn/ui. Build a tourism page with local attraction details and images. Style with Tailwind CSS and pastel orange theme.”
+
+7. **Dashboard and Notifications**:
+   - Job Seeker Dashboard: Show applied jobs, saved jobs, and application statuses.
+   - Employer Dashboard: Show posted jobs, applicant lists, and statistics (e.g., number of applicants).
+   - Notifications: Push notifications for new jobs, application updates, and messages (use OneSignal).
+   - Example Prompt: “Create a dashboard for job seekers showing applied and saved jobs. Create an employer dashboard with job and applicant stats. Implement push notifications using OneSignal for job alerts and messages. Style with Tailwind CSS.”
+
+8. **Monetization Features**:
+   - Premium Job Listings: Allow employers to pay for featured job postings (pinned at the top) via Stripe integration.
+   - Example Prompt: “Implement a premium job listing feature where employers pay via Stripe to pin jobs at the top of search results. Style the payment form with Tailwind CSS.”
+
+**Constraints**:
+- Focus on Wang Sam Mo and nearby provinces.
+- Do not implement real-time collaboration or payment gateways beyond Stripe in this phase.
+- Ensure all designs are responsive and match the pastel orange theme.
+- Avoid modifying authentication files after initial setup unless specified.
+
+**Knowledge Base**:
+- Maintain a PRD in the Knowledge Base with details on app purpose, features, tech stack, and theme.
+- Update the PRD with each new feature or change to ensure AI context remains accurate.
+- Example PRD Entry: “App: ที่นี่วังสามหมอ - Tour Der Wang. Purpose: Job-matching platform for Wang Sam Mo. Tech: React, TypeScript, Supabase, Tailwind CSS. Theme: Pastel orange (#FFE5CC, #FFCC99). Features: User profiles, job search, chat, local map, event calendar, tourism page.”
+
+**Debugging**:
+- Use Chat Mode to clarify errors or unexpected behavior. Example: “The job search filter isn’t working. Check the Supabase query and suggest fixes.”
+- If errors persist, roll back and reimplement the feature in smaller steps, notifying the AI: “I reverted the job search feature. Reimplement it starting with the filter query.”
+- Test responsiveness on iPhone 12 and desktop after each major change.
+
+**Next Steps**:
+- Start by building the landing page and user authentication system.
+- Confirm the setup in Chat Mode before proceeding to job search and profiles.
+- Save this prompt in the Knowledge Base as ‘Initial Project Prompt’ for reference.
